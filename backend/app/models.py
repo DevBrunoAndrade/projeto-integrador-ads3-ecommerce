@@ -12,6 +12,7 @@ from sqlalchemy import (
     String,
     Text,
     func,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -38,11 +39,13 @@ class Produto(Base):
     nome: Mapped[str] = mapped_column(String(120), nullable=False)
     descricao: Mapped[str | None] = mapped_column(Text)
     preco: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
-    estoque: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    estoque: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default=text("0"))
     categoria_id: Mapped[int | None] = mapped_column(
         ForeignKey("categorias.id", ondelete="SET NULL")
     )
-    ativo: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    ativo: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True, server_default=text("true")
+    )
     criado_em: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, server_default=func.now()
     )
@@ -76,8 +79,12 @@ class Venda(Base):
         DateTime, nullable=False, server_default=func.now()
     )
     forma_pagamento: Mapped[str] = mapped_column(String(20), nullable=False)
-    status: Mapped[str] = mapped_column(String(20), nullable=False, default="concluida")
-    total: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False, default=0)
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="concluida", server_default="concluida"
+    )
+    total: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2), nullable=False, default=0, server_default=text("0")
+    )
 
     cliente: Mapped[Cliente] = relationship(back_populates="vendas")
     itens: Mapped[list["ItemVenda"]] = relationship(

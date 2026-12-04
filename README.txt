@@ -19,6 +19,18 @@ Tecnologias:
   - PostgreSQL 14 ou mais novo (com pgAdmin, opcional)
 
 --------------------------------------------------------------
+ JEITO RAPIDO (Windows)
+--------------------------------------------------------------
+  Com Python, Node.js e PostgreSQL instalados:
+  1) De dois cliques em  instalar.bat
+     (pede a senha do PostgreSQL, cria o banco, instala tudo e
+      carrega os dados de exemplo - so precisa fazer uma vez)
+  2) De dois cliques em  iniciar.bat
+     (abre a API, o site e o navegador em http://localhost:5173)
+
+  Se preferir fazer passo a passo, siga as secoes abaixo.
+
+--------------------------------------------------------------
  2. BANCO DE DADOS
 --------------------------------------------------------------
   1) Abra o pgAdmin (ou o psql) e crie o banco:
